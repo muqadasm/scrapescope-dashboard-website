@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ScrapeScope Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Dashboard navigation">
+        <div class="brand">
+          <div class="brand-mark">S</div>
+          <div>
+            <strong>ScrapeScope</strong>
+            <span>Price monitor</span>
+          </div>
+        </div>
+        <nav>
+          <a class="active" href="#overview">Overview</a>
+          <a href="#products">Products</a>
+          <a href="#exports">Exports</a>
+        </nav>
+        <div class="source-box">
+          <span>Source</span>
+          <strong>Books to Scrape</strong>
+          <small>Latest sample run from the scraper pipeline.</small>
+        </div>
+      </aside>
+
+      <main>
+        <section class="topbar" id="overview">
+          <div>
+            <p class="eyebrow">Scraped data dashboard</p>
+            <h1>E-commerce Price Intelligence</h1>
+          </div>
+          <div class="actions" id="exports">
+            <button id="downloadCsv" type="button">Download CSV</button>
+            <button id="downloadJson" type="button">Download JSON</button>
+          </div>
+        </section>
+
+        <section class="metric-grid" aria-label="Scraper metrics">
+          <article class="metric">
+            <span>Products</span>
+            <strong id="totalProducts">0</strong>
+          </article>
+          <article class="metric">
+            <span>Average Price</span>
+            <strong id="averagePrice">GBP 0.00</strong>
+          </article>
+          <article class="metric">
+            <span>Top Rating</span>
+            <strong id="topRating">0 / 5</strong>
+          </article>
+          <article class="metric">
+            <span>Cheapest</span>
+            <strong id="cheapestPrice">GBP 0.00</strong>
+          </article>
+        </section>
+
+        <section class="dashboard-grid">
+          <section class="panel chart-panel" aria-labelledby="chartTitle">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Price bands</p>
+                <h2 id="chartTitle">Distribution</h2>
+              </div>
+              <span id="updatedAt"></span>
+            </div>
+            <canvas id="priceChart" width="760" height="320" aria-label="Price distribution chart"></canvas>
+          </section>
+
+          <section class="panel spotlight" aria-labelledby="spotlightTitle">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Best signal</p>
+                <h2 id="spotlightTitle">Top Value</h2>
+              </div>
+            </div>
+            <img id="spotlightImage" alt="" src="">
+            <h3 id="spotlightName">Loading</h3>
+            <p id="spotlightMeta">Preparing product insight</p>
+            <a id="spotlightLink" href="#" target="_blank" rel="noreferrer">View source</a>
+          </section>
+        </section>
+
+        <section class="panel product-panel" id="products" aria-labelledby="productsTitle">
+          <div class="panel-header product-header">
+            <div>
+              <p class="eyebrow">Product records</p>
+              <h2 id="productsTitle">Latest Scrape</h2>
+            </div>
+            <div class="controls">
+              <input id="searchInput" type="search" placeholder="Search products">
+              <select id="ratingFilter" aria-label="Filter by rating">
+                <option value="all">All ratings</option>
+                <option value="5">5 stars</option>
+                <option value="4">4 stars</option>
+                <option value="3">3 stars</option>
+                <option value="2">2 stars</option>
+                <option value="1">1 star</option>
+              </select>
+              <select id="sortSelect" aria-label="Sort products">
+                <option value="priceAsc">Price low to high</option>
+                <option value="priceDesc">Price high to low</option>
+                <option value="ratingDesc">Rating high to low</option>
+                <option value="titleAsc">Title A to Z</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Price</th>
+                  <th>Rating</th>
+                  <th>Status</th>
+                  <th>Source</th>
+                </tr>
+              </thead>
+              <tbody id="productRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
